@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Riverside Daily – test page</title>
+<style>
+  body { margin: 0; font: 17px/1.55 Georgia, serif; color: #222; background: #fafaf7; }
+  .test-bar { position: sticky; top: 0; z-index: 9; background: #fff3c4; border-bottom: 2px solid #e0b800; padding: 10px 16px; font: 15px/1.4 system-ui, sans-serif; }
+  .test-bar button { font: inherit; margin-left: 10px; padding: 4px 12px; cursor: pointer; }
+  header { background: #12355b; color: #fff; padding: 18px 16px; }
+  header .logo { font-size: 28px; font-weight: bold; }
+  header nav a { color: #cfe0f5; margin-right: 14px; text-decoration: none; font: 15px system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 8px 16px 40px; }
+  .byline { color: #666; font: 14px system-ui, sans-serif; }
+  section { margin-top: 36px; border-top: 1px solid #ccc; }
+  section h2 { font: bold 20px system-ui, sans-serif; }
+  section ul { list-style: none; padding: 0; }
+  section li { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; }
+  section li p { margin: 2px 0; }
+  .comment-author, .talk-name { font: bold 14px system-ui, sans-serif; }
+  footer { text-align: center; color: #888; font: 13px system-ui, sans-serif; padding: 20px; }
+</style>
+</head>
+<body>
+<div class="test-bar" role="region" aria-label="Test control">
+  Test page with made-up content. Layout: <strong id="layout-name"></strong>
+  <button type="button" id="switch-layout"></button>
+</div>
+<header>
+  <div class="logo">Riverside Daily</div>
+  <nav><a href="#">Local</a><a href="#">Sport</a><a href="#">Culture</a><a href="#">Weather</a></nav>
+</header>
+<main>
+  <article>
+    <h1>Library extends opening hours after record winter</h1>
+    <p class="byline">By Sam Example · 29 December</p>
+    <p>The town library in the fictional town of Riverside will stay open until nine in the evening from January, after a winter with more visitors than ever before.</p>
+    <p>“People come here to read, to work and simply to be somewhere warm,” says head librarian Jo Placeholder. The longer hours will be tested for six months.</p>
+    <p>The reading room on the second floor will also get twenty new seats and better lighting. The town council expects the change to cost about as much as one new bus shelter.</p>
+    <p>Visitors can follow the trial on the library notice board. A survey will be handed out in March.</p>
+  </article>
+</main>
+<footer>Riverside Daily is not a real newspaper. All names and comments are invented.</footer>
+<script>
+  // Layout A and B have the same elements in the same order. Only ids, classes and the heading differ,
+  // also on the wrapper, so a script that looks for any name in A finds nothing in B. The wrapper is made
+  // here, so its name from A is never in the page in B. The choice is kept in this browser only.
+  (function () {
+    var key = 'toptint-test-layout';
+    var layout = localStorage.getItem(key) === 'B' ? 'B' : 'A';
+    var names = layout === 'A'
+      ? {area: 'reader-area', id: 'comments', section: 'comments', list: 'comment-list', item: 'comment', who: 'comment-author', text: 'comment-text', title: 'Comments'}
+      : {area: 'community-area', id: 'discussion', section: 'reader-talk', list: 'talk-list', item: 'talk-item', who: 'talk-name', text: 'talk-body', title: 'Reader discussion'};
+    var comments = [
+      ['Alex P.', 'Great news, the reading room is always full on Sundays.'],
+      ['Robin K.', 'Will the café on the ground floor stay open longer too?'],
+      ['Chris M.', 'Six months is too short to know if it works.'],
+      ['Dana L.', 'More seats please, and quieter heating!']
+    ];
+    var items = comments.map(function (c) {
+      return '<li class="' + names.item + '"><p class="' + names.who + '">' + c[0] + '</p><p class="' + names.text + '">' + c[1] + '</p></li>';
+    }).join('');
+    var area = document.createElement('div');
+    area.id = names.area;
+    area.innerHTML =
+      '<section id="' + names.id + '" class="' + names.section + '"><h2>' + names.title + ' (' + comments.length + ')</h2>' +
+      '<ul class="' + names.list + '">' + items + '</ul></section>';
+    document.querySelector('main').appendChild(area);
+    document.getElementById('layout-name').textContent = layout === 'A' ? 'A (original)' : 'B (redesigned)';
+    var button = document.getElementById('switch-layout');
+    button.textContent = layout === 'A' ? 'Switch to layout B' : 'Back to layout A';
+    button.addEventListener('click', function () {
+      localStorage.setItem(key, layout === 'A' ? 'B' : 'A');
+      location.reload();
+    });
+  })();
+</script>
+</body>
+</html>
